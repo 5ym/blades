@@ -133,7 +133,7 @@ The sizes are from a build with `build: { cssTarget: "esnext" }` in `vite.config
 
 `@sveti/blades/<part>` is the file under [`css/layered/`](https://github.com/open-sveti/blades/tree/main/css/layered):
 
-- Pico's parts: `variables`, `layout/*`, `content/*`, `forms/*`, `components/*` and `utilities`. A whole category is one import, e.g. `@sveti/blades/components` (Pico's parts of that category only; `layout` without `landmarks`).
+- Pico's parts: `variables`, `layout/*`, `content/*`, `forms/*`, `components/*` and `utilities`. A whole category is one import, e.g. `@sveti/blades/components` (Pico's parts of that category only).
 - Blades' own parts, mostly in the same folders as Pico's:
   - `components/modal-modern` adds the CSS-only open animation for `showModal()` on top of `components/modal` ([No-JS transitions](//blades.dev/css/modal/#no-js-transitions-new))
   - `components/dropdown-popover` styles `<ul popover>` / `<menu popover>` menus opened by a button ([Modern Popover API](//blades.dev/css/dropdown/#modern-popover-api-new))
@@ -152,8 +152,6 @@ The sizes are from a build with `build: { cssTarget: "esnext" }` in `vite.config
   - the `forms/*` extras expect `forms/basics`
 
   If they did, every route chunk would carry its own copy. Import those shared parts once, at the root or next to the part that needs them; bundlers dedupe the imports.
-
-- Landmark padding: `pico.css` and `blades.ninja.css` pad `body > header`, `body > main` and `body > footer` like Pico, which doesn't match when the framework wraps the page in an element (SvelteKit's `<div style="display: contents">`, Next.js pages router `#__next`, Nuxt `#__nuxt`, a SPA's `#root` / `#app`). `blades.css` doesn't pad them; add `layout/landmarks` for Pico's `body >` padding.
 
 ## Overrides and caveats
 
