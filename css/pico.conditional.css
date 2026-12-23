@@ -302,6 +302,10 @@ main {
   display: block;
 }
 
+:where(body, .landmarks) > :is(header, main, footer) {
+  padding-block: var(--pico-block-spacing-vertical);
+}
+
 section {
   margin-bottom: var(--pico-block-spacing-vertical);
 }
@@ -2412,10 +2416,6 @@ progress::-moz-progress-bar {
     animation-iteration-count: 1 !important;
     animation-delay: -1ms !important;
   }
-}
-
-body > header, body > main, body > footer {
-  padding-block: var(--pico-block-spacing-vertical);
 }
 
 }

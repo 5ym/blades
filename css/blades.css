@@ -316,6 +316,10 @@ main {
   display: block;
 }
 
+:where(body, .landmarks) > :is(header, main, footer) {
+  padding-block: var(--pico-block-spacing-vertical);
+}
+
 section {
   margin-bottom: var(--pico-block-spacing-vertical);
 }

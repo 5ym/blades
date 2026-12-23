@@ -1,5 +1,14 @@
 @layer blades {
-body > header, body > main, body > footer {
+body {
+  width: 100%;
+  margin: 0;
+}
+
+main {
+  display: block;
+}
+
+:where(body, .landmarks) > :is(header, main, footer) {
   padding-block: var(--pico-block-spacing-vertical);
 }
 

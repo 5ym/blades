@@ -321,6 +321,10 @@ main {
   display: block;
 }
 
+:where(body, .landmarks) > :is(header, main, footer) {
+  padding-block: var(--pico-block-spacing-vertical);
+}
+
 section {
   margin-bottom: var(--pico-block-spacing-vertical);
 }
@@ -2754,10 +2758,6 @@ dl.timeline, .has-timeline > dl {
   font-weight: var(--pico-font-weight);
 }
 
-body > header, body > main, body > footer {
-  padding-block: var(--pico-block-spacing-vertical);
-}
-
 .breakout, .breakout-all {
   max-width: calc(20% + 65ch);
   padding-inline: 10%;
@@ -2995,6 +2995,12 @@ img[src*="?domain=github.com&"] {
 .invert {
   & ::-webkit-scrollbar {
     filter: invert() !important;
+  }
+}
+
+p, span {
+  & object {
+    vertical-align: -27.5%;
   }
 }
 
